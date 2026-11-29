@@ -1,8 +1,7 @@
 {
   "name": "@hackzilla/password-generator-app",
   "version": "1.6.0",
-  "description": "Password Generating website built in Symfony2",
-  "main": "web/app.php",
+  "description": "Password generator demo built with Symfony",
   "directories": {
     "test": "test"
   },
@@ -25,6 +24,6 @@
   ],
   "dependencies": {
     "bootstrap": "~3.4.0",
-    "jquery": "~2.1.4"
+    "jquery": "^3.7.1"
   }
 }

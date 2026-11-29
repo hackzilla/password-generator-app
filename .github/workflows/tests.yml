@@ -1,0 +1,40 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: mbstring, intl
+          coverage: none
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --global yarn@1
+      - run: composer install --prefer-dist --no-interaction --no-progress
+      - run: yarn install --frozen-lockfile --non-interactive
+      - name: Check frontend assets
+        run: |
+          test -s public/assets/vendor/bootstrap/dist/css/bootstrap.min.css
+          test -s public/assets/vendor/bootstrap/dist/js/bootstrap.min.js
+          test -s public/assets/vendor/jquery/dist/jquery.min.js
+      - run: php vendor/bin/phpunit -c phpunit.xml.dist
+      - run: php vendor/bin/phpstan analyse --no-progress
+      - run: php bin/console lint:container --env=prod --no-debug
+      - run: php bin/console lint:twig templates --env=prod --no-debug
