@@ -16,16 +16,16 @@ jobs:
       matrix:
         php: ['8.4', '8.5', '8.6']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
           extensions: mbstring, intl
           coverage: none
           tools: composer:v2
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: '22'
+          node-version: '24'
       - run: npm install --global yarn@1
       - run: composer install --prefer-dist --no-interaction --no-progress
       - run: yarn install --frozen-lockfile --non-interactive

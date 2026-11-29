@@ -58,6 +58,8 @@ Testing
 
 Run `php vendor/bin/phpunit -c phpunit.xml.dist`, `php vendor/bin/phpstan analyse`, and `php bin/console lint:container --env=prod --no-debug`. GitHub Actions checks these commands on PHP 8.4–8.6 and installs the frontend assets used by the rendered pages.
 
+With Docker running, `make test-matrix` runs the same checks locally on PHP 8.4, 8.5, and 8.6 in clean containers. To run one version, use `sh scripts/test-php-matrix.sh 8.6`.
+
 
 Components
 ----------
