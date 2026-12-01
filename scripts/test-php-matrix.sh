@@ -28,7 +28,7 @@ for php_version do
             rm -rf public/assets/vendor
             rm -f config/reference.php config/schema.json
 
-            curl -fsSL https://getcomposer.org/composer-stable.phar -o /tmp/composer.phar
+            curl --compressed -fsSL https://getcomposer.org/composer-stable.phar -o /tmp/composer.phar
             if ! php /tmp/composer.phar install --prefer-dist --no-interaction --no-progress >/tmp/composer.log 2>&1; then
                 cat /tmp/composer.log
                 exit 1
